@@ -36,23 +36,67 @@ public long printMenu() {
 /** the counter resets so the menu can be printed multiple times */
 count = 0;
 /** using a boolean true or false for the toppings starting with the least amount of things, plain, to the most. */
-int[] selected = new int[ TOPPINGS.length ];
+int[] choice = new int[ TOPPINGS.length ];
 // Print out the plain one...
-printItem(selected);
+printItem(choice);
 // Print every combo after..
-addTomppings(selected,0);
+addTomppings(choice,0);
 return count;
    }
 /** 
 *Prints every combo
-*@param selected 0/1 flags showing which topping can still be added
+*@param choice 0/1 flags showing which topping can still be added
 *@param start the first topping index that is able to be added
 */
-private void addToppings(int[] selected, int start) {
+private void addToppings(int[] choice, int start) {
 //Print each combo by adding one topping/changing one thing at a time
+for (int i = start; i<TOPPINGS.length; i++) {
+//While loop is running the toppings are added one by one in different indexes and then the next loop will add on to the combos
+choice[i]=1;
+printItem(choice);
+choice[i] = 0;
+}
+for (int i = start; i<TOPPINGS.length; i++) {
+choice[i] = 1;
+addToppings(choice i+1);
+choice[i] = 0;
+}
+}
+
+/**
+*Prints out the different combos and adds the prices and names to them.
+@param choice 0/1 flags showing which toppings there are.
+*/
+private void printItem(int[] choice) {
+StringBuilder description = new StringBuilder("Dog in Bun");
+int price = PLAIN_HOTDOG;
+boolean firstTopping = true;
+//The first one was plain, everything after this is one or mor toppings; adding the name and price to each combo
+for (int i=0; i<TOPPINGS.length; i++) {
+if (choice[i]==1) {
+// Syntax: Topping with, topping, topping, etc...
+if (firstTopping){
+description.append(" with ");
+firstTopping = false;
+}
+else {
+description.append(", ");
+}
+description.append (TOPPINGS[i]);
+price += PRICE[i]
+}
+}
+//print the number with everything else now
+//Also the amount in dollars
+System.out.printf("%3d %-" + DESCRIPTION + "s$%d.%02%n", count, description, price/100, price%100);
+count++; 
+//ofc add one
 
 
-
+/**
+*printingggggg theeeee menuuuuu hoorayyy, all 128 hopefully checking to make sure they all were
+*@param args command-line arguments 
+*/
    public static void main( String [ ] args ) {
       HotDog obj = new HotDog( );
       long count = obj.printMenu( );
