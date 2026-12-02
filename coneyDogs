@@ -1,1 +1,62 @@
+/**
+ * Prints a menu of all of the possible hot dog combinations from no toppings to everything.
+ *
+ * @Alex Behling
+ * @version 1.0
+ */
+public class HotDog {
+   // returns the number of combinations
+   public long printMenu( ) {
+      //ketchup 15, mustard 17, chopped onions 20, tomato wedge 25, sweet relish 30, sport peppers 35, sauerkraut 45
+   /** The base price for a basic/plain hotdog 99 */
+  private static final int PLAIN_HOTDOG = 99;
+
+   /**List of the toppings from least expensive to most expensive*/
+  private static final string[] TOPPINGS = { 
+"Ketchup", "Mustard", "Onion", "Tomato", "Sweet Relish", "Sport Peppers", "Saerkraut" 
+};
+
+/** The prices in the same index so they can be called in the same way (easy on the memory) */
+private static final int[] PRICE = {
+15, 17, 20, 25, 30, 35, 45 
+};
+
+/** The length of the column in the printed menu */
+private static final int DESCRIPTION = 85;
+
+/** Number items on the menu printed */
+private long count;
+
+/** Prints every possible combination of the hot dog after base
+*
+*It is numbered starting at zero, including the prices.
+*@return number of combinations
+*/
+public long printMenu() {
+/** the counter resets so the menu can be printed multiple times */
+count = 0;
+/** using a boolean true or false for the toppings starting with the least amount of things, plain, to the most. */
+int[] selected = new int[ TOPPINGS.length ];
+// Print out the plain one...
+printItem(selected);
+// Print every combo after..
+addTomppings(selected,0);
+return count;
+   }
+/** 
+*Prints every combo
+*@param selected 0/1 flags showing which topping can still be added
+*@param start the first topping index that is able to be added
+*/
+private void addToppings(int[] selected, int start) {
+//Print each combo by adding one topping/changing one thing at a time
+
+
+
+   public static void main( String [ ] args ) {
+      HotDog obj = new HotDog( );
+      long count = obj.printMenu( );
+      assert count == 128;
+   }
+} 
 
